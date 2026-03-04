@@ -1,0 +1,9 @@
+matplotlib==3.9.1
+numpy==1.26.4
+pandas==2.2.2
+pmdarima==2.0.4
+prophet==1.2.1
+scikit-learn==1.5.2
+seaborn==0.13.2
+streamlit==1.40.2
+tqdm==4.66.4

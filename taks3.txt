@@ -1,0 +1,18 @@
+Task 3  
+1. Architectural Overview
+The initial research and experimentation is performed in a notebook, but for a production  the model should be trained using an automated and reproducible orchestrated pipeline. 
+This pipeline would have the following steps:
+    - Data Ingestion: A scheduled job pulls the latest data (e.g., all new listings from the past month) from the production database or data lake.
+    - Data Validation:  Before training, a component would automatically validate the new data against a predefined schema. It would check for:
+        -Schema changes: Have columns been added or removed?
+        -Data drift: Has the distribution of a key feature (like price) changed significantly?
+        -Data integrity: not-valid values values cleaning
+    - Feature Engineering: The exact preprocessing steps from the notebook (imputation, categorization, outlier handling) are applied as a programmatic script.
+    - Model Training: The script trains a new model candidate on the fresh, validated data.
+    - Model Evaluation & Comparison:  The new model candidate is evaluated on a fixed, static test set. Its performance (e.g., MAE, R²) is then automatically compared to the currently deployed production model on the exact same test set.
+    - Automated Deployment:  The pipeline can trigger a CI/CD process to automatically deploy this new model version to the e.g. "Prediction API" (as defined in Problem 1)
+
+2. Training Frequency
+I would propose a two approach (depending of architecture, cost of training, new data availability etc.)
+    - Scheduled Retraining (maybe for begining once per month or once in two months) - The used car market does not change drastically day-to-day, but it can be influenced by monthly and seasonal trends.
+    - Trigger-Based Retraining  - Follow live predictions and compare them to actual outcomes (when available) and then trigger model training (when e.g., MAE is increasing)
